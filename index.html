@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P1PFCVLTEY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-P1PFCVLTEY');
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CampusLunch: pre-order lunch from campus stalls and collect it at 12:15 with no queue.">
+  <meta name="theme-color" content="#1f7a4d">
+  <title>CampusLunch – Pre-order lunch on campus</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      --green: #1f7a4d;
+      --green-dark: #155c39;
+      --ink: #1c1c1c;
+      --muted: #5a5a5a;
+      --bg: #f6f5f1;
+      --card: #ffffff;
+      --line: #e3e1da;
+      --amber-bg: #fff3d6;
+      --amber-ink: #7a5200;
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.5;
+      overflow-wrap: break-word;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--green);
+      color: #fff;
+    }
+    .site-header .wrap {
+      padding-top: 0.875rem;
+      padding-bottom: 0.875rem;
+    }
+    .brand {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .tagline {
+      margin: 0.125rem 0 0;
+      font-size: 0.9375rem;
+      opacity: 0.9;
+    }
+
+    /* Hero */
+    .hero { padding: 1.75rem 0 1.25rem; }
+    .hero h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.75rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 1.25rem;
+      color: var(--muted);
+      font-size: 1.0625rem;
+    }
+    .hero strong { color: var(--ink); }
+
+    /* Button */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      background: var(--green);
+      color: #fff;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--green-dark); }
+    .btn:focus-visible {
+      outline: 3px solid #f2b705;
+      outline-offset: 2px;
+    }
+
+    .btn-step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.375rem 0.75rem;
+      border-radius: 8px;
+      background: var(--green);
+      color: #fff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-step:hover { background: var(--green-dark); }
+    .btn-step:focus-visible {
+      outline: 3px solid #f2b705;
+      outline-offset: 2px;
+    }
+
+    /* Sections */
+    section { padding: 1.25rem 0; }
+    section h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1.25rem;
+    }
+
+    /* Menu */
+    .menu {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .menu li {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 0.875rem 1rem;
+    }
+    .menu li + li { border-top: 1px solid var(--line); }
+    .item-name {
+      display: block;
+      font-weight: 600;
+    }
+    .item-desc {
+      display: block;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+    .price {
+      flex-shrink: 0;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Steps */
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      counter-reset: step;
+    }
+    .steps li {
+      counter-increment: step;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+      min-height: 44px;
+      padding: 0.5rem 0;
+      font-weight: 600;
+    }
+    .steps li::before {
+      content: counter(step);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-size: 0.9375rem;
+      flex-shrink: 0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      color: var(--amber-ink);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    .cta { padding: 0.5rem 0 1.75rem; }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+    .site-footer .wrap {
+      padding-top: 1rem;
+      padding-bottom: 1.5rem;
+    }
+    .site-footer p { margin: 0; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <h1 class="brand">CampusLunch</h1>
+      <p class="tagline">Pre-order lunch on campus</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <div class="hero">
+      <h2>Skip the queue. Lunch is ready when you arrive.</h2>
+      <p>Order before <strong>11:30</strong> and collect at <strong>12:15</strong> at the stall.</p>
+      <a class="btn" href="https://t.me/CampusLunchBot" rel="noopener">Order on Telegram</a>
+    </div>
+
+    <section aria-labelledby="menu-title">
+      <h3 id="menu-title">Today's menu</h3>
+      <ul class="menu">
+        <li>
+          <span>
+            <span class="item-name">Chicken rice set</span>
+            <span class="item-desc">Grilled chicken, rice, pickled vegetables, iced tea</span>
+          </span>
+          <span class="price">$0.75</span>
+        </li>
+        <li>
+          <span>
+            <span class="item-name">Beef skewer set</span>
+            <span class="item-desc">Three skewers, rice, iced tea</span>
+          </span>
+          <span class="price">$1.50</span>
+        </li>
+        <li>
+          <span>
+            <span class="item-name">Extra iced tea</span>
+            <span class="item-desc">Add to any set</span>
+          </span>
+          <span class="price">$0.25</span>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="how-title">
+      <h3 id="how-title">How it works</h3>
+      <ol class="steps">
+        <li>Choose</li>
+        <li>Pay by KHQR <a class="btn-step" href="pay.html">Pay now</a></li>
+        <li>Collect at 12:15</li>
+      </ol>
+    </section>
+
+    <div class="cta">
+      <a class="btn" href="https://t.me/CampusLunchBot" rel="noopener">Order on Telegram</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A student venture, Project 2, 2026.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

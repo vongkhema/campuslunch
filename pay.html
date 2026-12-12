@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P1PFCVLTEY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-P1PFCVLTEY');
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CampusLunch: Pay for your lunch pre-order using KHQR.">
+  <meta name="theme-color" content="#1f7a4d">
+  <title>CampusLunch – Pay by KHQR</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      --green: #1f7a4d;
+      --green-dark: #155c39;
+      --ink: #1c1c1c;
+      --muted: #5a5a5a;
+      --bg: #f6f5f1;
+      --card: #ffffff;
+      --line: #e3e1da;
+      --amber-bg: #fff3d6;
+      --amber-ink: #7a5200;
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.5;
+      overflow-wrap: break-word;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--green);
+      color: #fff;
+    }
+    .site-header .wrap {
+      padding-top: 0.875rem;
+      padding-bottom: 0.875rem;
+    }
+    .brand {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .tagline {
+      margin: 0.125rem 0 0;
+      font-size: 0.9375rem;
+      opacity: 0.9;
+    }
+
+    /* Button */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      background: var(--green);
+      color: #fff;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--green-dark); }
+    .btn:focus-visible {
+      outline: 3px solid #f2b705;
+      outline-offset: 2px;
+    }
+
+    /* Card */
+    .pay-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.25rem 1rem;
+      text-align: center;
+      margin-top: 1.25rem;
+    }
+    .pay-card h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.5rem;
+      line-height: 1.2;
+    }
+    .pay-card p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+    .qr-img {
+      width: 100%;
+      min-width: 240px;
+      max-width: 280px;
+      height: auto;
+      display: block;
+      margin: 0 auto 1rem;
+      border-radius: 8px;
+    }
+    .account-name {
+      font-size: 0.9375rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .account-name strong {
+      color: var(--ink);
+      font-size: 1.0625rem;
+      display: block;
+      margin-top: 0.125rem;
+    }
+
+    /* Sections */
+    section { padding: 1.25rem 0; }
+    section h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1.25rem;
+    }
+
+    /* Price List */
+    .price-list {
+      list-style: none;
+      margin: 0 0 0.75rem;
+      padding: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .price-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.875rem 1rem;
+      font-weight: 600;
+      min-height: 44px;
+    }
+    .price-list li + li { border-top: 1px solid var(--line); }
+    .price-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.4;
+    }
+
+    /* Steps */
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      counter-reset: step;
+    }
+    .steps li {
+      counter-increment: step;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.625rem 0;
+      min-height: 44px;
+    }
+    .steps li::before {
+      content: counter(step);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      flex-shrink: 0;
+      margin-top: 0.125rem;
+    }
+    .step-content {
+      flex: 1;
+      font-size: 0.9375rem;
+    }
+    .step-title {
+      display: block;
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+    .step-desc {
+      display: block;
+      color: var(--muted);
+      margin-top: 0.125rem;
+    }
+
+    .cta { padding: 0.5rem 0 1.75rem; }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+    .site-footer .wrap {
+      padding-top: 1rem;
+      padding-bottom: 1.5rem;
+    }
+    .site-footer p { margin: 0; }
+    .site-footer p + p { margin-top: 0.5rem; }
+    .site-footer a {
+      color: var(--green);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .site-footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <h1 class="brand">CampusLunch</h1>
+      <p class="tagline">Pay by KHQR</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <div class="pay-card">
+      <h2>Scan to pay</h2>
+      <p>Open any Cambodian bank app and scan.</p>
+      <img src="qr.png" alt="CampusLunch KHQR Code" class="qr-img">
+      <p class="account-name">Your app should show<br><strong>SOVANN CHEN</strong></p>
+    </div>
+
+    <section aria-labelledby="amount-title">
+      <h3 id="amount-title">Pay the exact amount</h3>
+      <ul class="price-list">
+        <li>
+          <span>Chicken rice set</span>
+          <span>$0.75</span>
+        </li>
+        <li>
+          <span>Beef skewer set</span>
+          <span>$1.50</span>
+        </li>
+        <li>
+          <span>Extra iced tea</span>
+          <span>$0.25</span>
+        </li>
+      </ul>
+      <p class="price-note">Prices in US dollars. Add up your order and type that amount.</p>
+    </section>
+
+    <section aria-labelledby="slip-title">
+      <h3 id="slip-title">Then send us the slip</h3>
+      <ol class="steps">
+        <li>
+          <div class="step-content">
+            <span class="step-title">Screenshot</span>
+            <span class="step-desc">Take a screenshot of the success screen.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <span class="step-title">Send it on Telegram</span>
+            <span class="step-desc">Include what you ordered and the time you paid.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <span class="step-title">Wait for "Confirmed"</span>
+            <span class="step-desc">We check our own bank app first, then reply.</span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <div class="cta">
+      <a class="btn" href="https://t.me/CampusLunchBot?start=slip" rel="noopener">Send the slip on Telegram</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><a href="index.html">Back to the menu</a></p>
+      <p>A student venture, Project 2, 2026.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
